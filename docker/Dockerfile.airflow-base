@@ -1,0 +1,17 @@
+FROM python:3.10-slim
+
+ENV AIRFLOW_HOME=/opt/airflow
+WORKDIR /opt/airflow
+
+# Minimal OS deps
+RUN apt-get update && apt-get install -y \
+    libpq5 \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY Air.txt
+
+RUN pip install --no-cache-dir -r Air.txt
+
+RUN useradd -ms /bin/bash airflow
+USER airflow

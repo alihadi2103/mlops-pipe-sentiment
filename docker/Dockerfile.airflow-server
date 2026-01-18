@@ -1,0 +1,6 @@
+FROM airflow-base:latest
+
+COPY dags /opt/airflow/dags
+
+
+CMD ["airflow", "scheduler"]

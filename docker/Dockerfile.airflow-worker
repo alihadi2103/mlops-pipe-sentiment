@@ -1,0 +1,26 @@
+FROM airflow-runtime-base:latest
+
+USER root
+
+# Extra OS deps for ML
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+COPY worker.txt
+
+# ML + ZenML ONLY here
+RUN pip install -r worker.txt
+
+    
+
+# ML code
+COPY zenml /opt/airflow/zenml
+COPY airflow/dags /opt/airflow/dags
+
+CMD ["airflow", "celery", "worker"]
+
+
+

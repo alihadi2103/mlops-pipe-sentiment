@@ -1,0 +1,9 @@
+zenml
+mlflow
+sktlearn 
+numpy
+lightgbm
+pandas 
+psycop2
+psycopg2-binary
+boto3
